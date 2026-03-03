@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Panel klasy</title>
+</head>
+<body>
+
+<h2>Dodaj wydarzenie</h2>
+
+<form method="POST" action="/add">
+    <input type="date" name="data" required>
+
+    <select name="rodzaj">
+        <option value="kartkówka">Kartkówka</option>
+        <option value="sprawdzian">Sprawdzian</option>
+        <option value="ustna">Odpowiedź ustna</option>
+    </select>
+
+    <input type="text" name="przedmiot" placeholder="Przedmiot" required>
+
+    <button type="submit">Dodaj</button>
+</form>
+
+<hr>
+
+<h2>Lista wydarzeń</h2>
+
+<ul>
+<% events.forEach(event => { %>
+    <li>
+        <b><%= event.rodzaj %></b> |
+        <%= event.przedmiot %> |
+        <%= event.data %>
+
+        <form method="POST" action="/delete/<%= event.id %>" style="display:inline;">
+            <button type="submit">Usuń</button>
+        </form>
+    </li>
+<% }) %>
+</ul>
+
+</body>
+</html>
